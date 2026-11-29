@@ -761,6 +761,10 @@
             padding: 4px 9px;
             border-radius: 8px;
             white-space: nowrap;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
             cursor: text;
             user-select: text;
             transition: color .2s, box-shadow .2s;
@@ -2140,6 +2144,9 @@
                 <button class="tab-btn active" data-tab="practice">
                     练习与作弊
                 </button>
+                <button class="tab-btn" data-tab="utility">
+                    道具练习组合
+                </button>
                 <button class="tab-btn" data-tab="knife">
                     改刀指令
                 </button>
@@ -2191,13 +2198,23 @@
                     </div>
 
                     <div class="cmd-row code-grid">
-                        <code class="cmd-code">god</code>
+                        <code class="cmd-code">buddha 1;healme 100;</code>
                         <span class="code-divider" aria-hidden="true"></span>
                         <div class="cheat-info">
-                            <span class="cheat-name comment">无敌模式</span>
+                            <span class="cheat-name comment">锁血不死 + 加 100 血（替代 god，消除红叉）</span>
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="god">复制</button>
+                        <button class="copy-btn" data-cmd="buddha 1;healme 100;">复制</button>
+                    </div>
+
+                    <div class="cmd-row code-grid">
+                        <code class="cmd-code">healme 100</code>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <div class="cheat-info">
+                            <span class="cheat-name comment">加 100 血（消除 buddha 的红叉）</span>
+                        </div>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <button class="copy-btn" data-cmd="healme 100">复制</button>
                     </div>
 
                     <div class="cmd-row code-grid">
@@ -2258,6 +2275,32 @@
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
                         <button class="copy-btn" data-cmd="sv_showimpacts 0">复制</button>
+                    </div>
+                </div>
+
+                <!-- 道具练习组合 -->
+                <div class="tab-content" id="utility">
+                    <div class="section-label">🧨 道具练习组合（一键配置）</div>
+
+                    <div class="cmd-row code-grid">
+                        <code class="cmd-code">sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind space noclip</code>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <div class="cheat-info">
+                            <span class="cheat-name comment">粘贴即进入练习：飞到点位后按空格落地，再按空格继续飞</span>
+                        </div>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <button class="copy-btn"
+                            data-cmd="sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind space noclip">复制</button>
+                    </div>
+
+                    <div class="cmd-row code-grid">
+                        <code class="cmd-code">bind space noclip</code>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <div class="cheat-info">
+                            <span class="cheat-name comment">空格开关飞天（已含在上方组合里，无需重复粘贴）</span>
+                        </div>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <button class="copy-btn" data-cmd="bind space noclip">复制</button>
                     </div>
                 </div>
 
@@ -2751,6 +2794,46 @@
                         <span class="code-divider" aria-hidden="true"></span>
                         <button class="copy-btn" data-cmd="changelevel ar_shoots_night">复制</button>
                     </div>
+
+                    <div class="cmd-row code-grid">
+                        <code class="cmd-code">changelevel de_cbble</code>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <div class="cheat-info">
+                            <span class="cheat-name comment">鹅卵石（2026-11 回归，雪景）</span>
+                        </div>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <button class="copy-btn" data-cmd="changelevel de_cbble">复制</button>
+                    </div>
+
+                    <div class="cmd-row code-grid">
+                        <code class="cmd-code">changelevel de_poseidon</code>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <div class="cheat-info">
+                            <span class="cheat-name comment">波塞冬（2026-01 新增，搭档地图）</span>
+                        </div>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <button class="copy-btn" data-cmd="changelevel de_poseidon">复制</button>
+                    </div>
+
+                    <div class="cmd-row code-grid">
+                        <code class="cmd-code">changelevel de_debris</code>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <div class="cheat-info">
+                            <span class="cheat-name comment">残骸（2026-07 新增，搭档地图）</span>
+                        </div>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <button class="copy-btn" data-cmd="changelevel de_debris">复制</button>
+                    </div>
+
+                    <div class="cmd-row code-grid">
+                        <code class="cmd-code">changelevel de_eldorado</code>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <div class="cheat-info">
+                            <span class="cheat-name comment">黄金国（2026-07 新增，搭档地图）</span>
+                        </div>
+                        <span class="code-divider" aria-hidden="true"></span>
+                        <button class="copy-btn" data-cmd="changelevel de_eldorado">复制</button>
+                    </div>
                 </div>
 
                 <!-- 机器人管理 -->
@@ -2973,13 +3056,13 @@
                     </div>
 
                     <div class="cmd-row code-grid">
-                        <code class="cmd-code">mp_allowspectators 1</code>
+                        <code class="cmd-code">mp_spectators_max 9</code>
                         <span class="code-divider" aria-hidden="true"></span>
                         <div class="cheat-info">
-                            <span class="cheat-name comment">允许观战</span>
+                            <span class="cheat-name comment">允许观战（9 个观战位，替代已失效的 mp_allowspectators）</span>
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="mp_allowspectators 1">复制</button>
+                        <button class="copy-btn" data-cmd="mp_spectators_max 9">复制</button>
                     </div>
                 </div>
 
@@ -3143,23 +3226,23 @@
                     </div>
 
                     <div class="cmd-row code-grid">
-                        <code class="cmd-code">voice_enable 1</code>
+                        <code class="cmd-code">sv_voiceenable 1</code>
                         <span class="code-divider" aria-hidden="true"></span>
                         <div class="cheat-info">
-                            <span class="cheat-name comment">开启语音</span>
+                            <span class="cheat-name comment">开启语音（替代已失效的 voice_enable）</span>
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="voice_enable 1">复制</button>
+                        <button class="copy-btn" data-cmd="sv_voiceenable 1">复制</button>
                     </div>
 
                     <div class="cmd-row code-grid">
-                        <code class="cmd-code">voice_enable 0</code>
+                        <code class="cmd-code">sv_voiceenable 0</code>
                         <span class="code-divider" aria-hidden="true"></span>
                         <div class="cheat-info">
-                            <span class="cheat-name comment">关闭语音</span>
+                            <span class="cheat-name comment">关闭语音（替代已失效的 voice_enable）</span>
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="voice_enable 0">复制</button>
+                        <button class="copy-btn" data-cmd="sv_voiceenable 0">复制</button>
                     </div>
 
                     <div class="cmd-row code-grid">
@@ -3269,11 +3352,6 @@
          资源链接区
          ========================= -->
     <div class="resources-module">
-        <a href="https://developer.valvesoftware.com/wiki/List_of_Counter-Strike_2_console_commands_and_variables"
-            target="_blank" rel="noopener noreferrer" class="resource-link">
-            📚 V 社官方开发文档维基站
-        </a>
-
         <!-- 开发者按钮（密码保护入口） -->
         <button id="devBtn" class="resource-link" style="cursor:pointer;">
             ⚙️ 开发者
@@ -3477,6 +3555,11 @@
                 "📂 指令分类": "📂 Categories",
                 "⚡ 常用指令": "⚡ Common commands",
                 "🔧 练习与作弊（需 sv_cheats 1）": "🔧 Practice & cheats (needs sv_cheats 1)",
+                "🧨 道具练习组合（一键配置）": "🧨 Utility practice (one-click setup)",
+                "粘贴即进入练习：飞到点位后按空格落地，再按空格继续飞":
+                    "Paste to start: fly to your spot, press Space to land, press Space again to fly",
+                "空格开关飞天（已含在上方组合里，无需重复粘贴）":
+                    "Space toggles noclip (already in the combo above, no need to paste again)",
                 "🔪 改刀指令（需 sv_cheats 1）": "🔪 Knife models (needs sv_cheats 1)",
                 "🗺️ 地图切换": "🗺️ Map switching",
                 "🤖 机器人管理": "🤖 Bot management",
@@ -3488,6 +3571,7 @@
                 "⚡ 其他实用指令": "⚡ Other useful commands",
                 "🐔 宠物鸡仔": "🐔 Chicken pet",
                 "练习与作弊": "Practice & cheats",
+                "道具练习组合": "Utility practice",
                 "改刀指令": "Knives",
                 "地图切换": "Maps",
                 "机器人管理": "Bots",
@@ -3509,7 +3593,6 @@
                 "复制": "Copy",
                 "CS2 控制台指令速查 · 官匹/人机房": "CS2 Console Commands · Official / Bot matches",
                 "CS2 控制台指令速查 · 官匹 / 人机房常用 · cs-brx.pages.dev": "CS2 Console Commands · Official / Bot matches · cs-brx.pages.dev",
-                "📚 V 社官方开发文档维基站": "📚 Valve Developer Wiki",
                 "⚙️ 开发者": "⚙️ Developer",
                 "🔐 开发者验证": "🔐 Developer access",
                 "🔐 开发者面板": "🔐 Developer panel",

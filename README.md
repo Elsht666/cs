@@ -2,45 +2,62 @@
 
 # 🎮 CS2 Console Commands Cheat Sheet
 
-One-click copy · 11 categories · Bilingual (EN / 中文) · Zero-dependency single file
+One-click copy · 12 categories · Bilingual (EN / 中文) · Zero-dependency single file
 
 **English** · [简体中文](README.zh-CN.md)
 
 </div>
 
-A pure static **Counter-Strike 2 console command cheat sheet**. 100 frequently used commands organised into 11 categories — click to copy, paste into the in-game console, done. The whole project is a single `index.html`: no framework, no build step, no external dependencies.
+A pure static **Counter-Strike 2 console command cheat sheet**. 100+ frequently used commands organised into 12 categories — click to copy, paste into the in-game console, done. The whole project is a single `index.html`: no framework, no build step, no external dependencies.
 
 ## ✨ Features
 
 - 📋 **One-click copy** — every command has a copy button with visual feedback
-- 🗂 **11 categories** — from practice/cheats and knife models to the pet chicken
+- 🗂 **12 categories** — from practice/cheats and the one-click utility combo to the pet chicken
+- 🧨 **Utility practice combo** — one paste sets up noclip, infinite ammo, money and `buddha`; a **Space** bind toggles flight, so you never have to come back here for `noclip`
 - 🔗 **SteamID → `connect`** — paste any text containing `[A:1:xxxx:xxxxx](xxxxxxxxxx)` (e.g. `status` output) and get a ready-to-use `connect` command
 - 🌐 **Bilingual UI** — switch between 中文 / EN in the top-right corner; defaults to your browser language and remembers your choice
 - 🎨 **Neumorphic UI** — Gemini-style light neumorphism, particle background and liquid-crystal pill buttons
-- 📱 **Responsive** — works on desktop and mobile
+- 📱 **Responsive** — works on desktop and mobile; over-long commands are clipped with an ellipsis instead of overlapping the divider
 - 🧩 **Zero dependencies** — plain HTML / CSS / JavaScript in one file
 
 ## 🗂 Categories
 
-| Category | Count | What's inside |
-| --- | :---: | --- |
-| ⚡ Common | 7 | `status`, `bot_kick`, `mp_restartgame`, `sv_cheats`, `clear`, silencer mode |
-| Practice & cheats | 8 | God mode, noclip, infinite ammo, grenade trajectory, bullet impacts |
-| Knife models | 20 | Switch between knife skins |
-| Map switching | 20 | Quick load of practice / competitive maps |
-| Bot management | 8 | Add, kick, difficulty, freeze bots |
-| Match control | 13 | Restart, freeze time, round length, overtime, friendly fire, C4 timer, respawn |
-| Economy & items | 7 | Buy time, buy anywhere, money limit, drop settings |
-| Server & connection | 2 | `status` for server / player info, `disconnect` to leave the server |
-| Display & HUD | 2 | `cl_draw_only_deathnotices` — keep kill feed only, hide the rest of the HUD |
-| Voice | 6 | All-talk, dead talk, voice toggles, mute enemy team |
-| Other utilities | 3 | `kill`, `clear`, `kick` |
-| Pet chicken | 4 | `cl_ent_scale` to resize the chicken |
+| Category | What's inside |
+| --- | --- |
+| ⚡ Common | `status`, `bot_kick`, `mp_restartgame`, `sv_cheats`, `clear`, silencer mode |
+| 🔧 Practice & cheats | `sv_cheats 1`, `buddha 1;healme 100`, `noclip`, infinite ammo, grenade trajectory, bullet impacts |
+| 🧨 Utility practice combo | One-click noclip setup + `bind space noclip` (Space toggles flight) |
+| 🔪 Knife models | Switch between knife skins |
+| 🗺️ Map switching | Practice / competitive maps, including `de_cbble`, `de_poseidon`, `de_debris`, `de_eldorado` |
+| 🤖 Bot management | Add, kick, difficulty, freeze bots |
+| 🎮 Match control | Restart, freeze time, round length, overtime, friendly fire, C4 timer, respawn, `mp_spectators_max` |
+| 💰 Economy & items | Buy time, buy anywhere, money limit, drop settings |
+| 🌐 Server & connection | `status` for server / player info, `disconnect` to leave the server |
+| 🖥️ Display & HUD | `cl_draw_only_deathnotices` — keep kill feed only, hide the rest of the HUD |
+| 📢 Voice | All-talk, dead talk, `sv_voiceenable` toggles, mute enemy team |
+| ⚡ Other utilities | `kill`, `clear`, `kick` |
+| 🐔 Pet chicken | `cl_ent_scale` to resize the chicken |
 
 > Commands change between game updates; a few may not work in every version or on every server.
 
-
 **Enable the in-game console**: `Settings → Game → Enable Developer Console → Yes`, then press `~` in game.
+
+## 🔄 Command updates (2026-11)
+
+Obsolete CS:GO-era commands were replaced after cross-checking against databases extracted from the current game build:
+
+| Old (invalid) | Replacement |
+| --- | --- |
+| `god` | `buddha 1` (plus `healme 100` to clear the red cross) |
+| `voice_enable 1/0` | `sv_voiceenable 1/0` |
+| `mp_allowspectators 1` | `mp_spectators_max 9` |
+
+Sources: `source2.wiki/Convars` (build 11228971), `csbepro.com` (build 1.41.7.6), `cs2.app`, `s2v.app/SchemaExplorer/cs2/convars`. The outdated VDC wiki link has been removed from the page.
+
+## ⌨️ Utility combo key
+
+The combo binds flight to **Space**: paste once, fly to your lineup spot, press Space to land, press Space again to fly — no need to return here for `noclip`. Space is normally the jump key, so this overrides jumping in practice; restore it with `bind space "+jump"` or switch to another key such as `bind mouse4 noclip`.
 
 ## 🌐 Language switching
 
@@ -52,14 +69,16 @@ A pure static **Counter-Strike 2 console command cheat sheet**. 100 frequently u
 
 ## ➕ Add your own command
 
-Append a `cmd-row` block inside the matching `<div class="tab-content" id="...">`:
+Append a `cmd-row code-grid` block inside the matching `<div class="tab-content" id="...">`:
 
 ```html
-<div class="cmd-row">
-    <div class="cmd-text-wrapper">
-        <code class="cmd-code">sv_cheats 1</code>
-        <span class="comment">// 开启作弊指令</span>
+<div class="cmd-row code-grid">
+    <code class="cmd-code">sv_cheats 1</code>
+    <span class="code-divider" aria-hidden="true"></span>
+    <div class="cheat-info">
+        <span class="cheat-name comment">开启作弊指令</span>
     </div>
+    <span class="code-divider" aria-hidden="true"></span>
     <button class="copy-btn" data-cmd="sv_cheats 1">复制</button>
 </div>
 ```
