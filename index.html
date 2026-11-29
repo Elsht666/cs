@@ -1238,6 +1238,106 @@
             margin-bottom: 18px;
         }
 
+        /* =========================
+           更新日志弹窗（脉冲时间线）
+           ========================= */
+        .changelog-box {
+            max-width: 600px;
+            max-height: 84vh;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 24px 20px;
+        }
+
+        /* 滚动容器：左侧留足 padding，避免圆点被裁切 */
+        .changelog-timeline {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 6px 8px 6px 18px;
+            margin: 4px -8px 16px 0;
+            scroll-snap-type: y proximity;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 20px 22px;
+            border-left: 3px solid rgba(63, 106, 216, .3);
+            scroll-snap-align: start;
+        }
+
+        /* 末项虚线：未完待续 */
+        .timeline-item:last-child {
+            border-left-style: dashed;
+            padding-bottom: 2px;
+        }
+
+        /* 圆点：独立元素，绝对定位在线上 */
+        .timeline-dot {
+            position: absolute;
+            left: -7px;
+            top: 4px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--accent);
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        /* 首项绿点脉冲扩散 */
+        .timeline-item:first-child .timeline-dot {
+            background: #1aa866;
+            border-color: #1aa866;
+            animation: tlPulse 1.8s ease infinite;
+        }
+
+        @keyframes tlPulse {
+            0% { box-shadow: 0 0 0 0 rgba(26, 168, 102, .55); }
+            70% { box-shadow: 0 0 0 9px rgba(26, 168, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 168, 102, 0); }
+        }
+
+        /* 日期：胶囊徽章 */
+        .timeline-date {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: .76rem;
+            font-weight: 800;
+            color: var(--accent-deep);
+            background: #e9f0fb;
+            box-shadow: var(--inset-sm);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .timeline-list li {
+            position: relative;
+            font-size: .78rem;
+            line-height: 1.65;
+            color: var(--ink-mid);
+            padding-left: 15px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-list li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: .72em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(146, 168, 193, .95);
+        }
+
         .code-input-wrap {
             display: flex;
             gap: 10px;
@@ -3402,6 +3502,11 @@
             <canvas id="vortexCanvas" width="90" height="90"></canvas>
             <div class="vortex-text" id="vortexText"></div>
         </div>
+
+        <!-- 更新日志按钮（时间线弹窗入口） -->
+        <button id="changelogBtn" class="resource-link" style="cursor:pointer;">
+            📜 更新日志
+        </button>
     </div>
 
     <!-- 验证码模态框（开发者入口） -->
@@ -3419,6 +3524,46 @@
             <div class="modal-btns">
                 <button class="modal-btn cancel" id="devModalCancel">取消</button>
                 <button class="modal-btn confirm" id="devModalConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 更新日志模态框（时间线） -->
+    <div class="modal-overlay" id="changelogModal">
+        <div class="modal-box changelog-box">
+            <h3 class="modal-title">📜 更新日志</h3>
+            <p class="modal-subtitle">指令表变更时间线 · 持续更新</p>
+
+            <div class="changelog-timeline">
+                <div class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="timeline-date">2026-11-29 · v1.5</div>
+                    <ul class="timeline-list">
+                        <li>新增「更新日志」按钮与时间线弹窗，方便查看每次改动</li>
+                        <li>头部新增绿色更新日期徽章，一眼识别最新版本</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="timeline-date">2026-11-29 · v1.4</div>
+                    <ul class="timeline-list">
+                        <li>新增「道具练习组合」分类：一键配置，空格键开关穿墙飞行</li>
+                        <li>移除底部过时的 V 社维基文档链接</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="timeline-date">2026-11-29 · v1.3</div>
+                    <ul class="timeline-list">
+                        <li>修复长指令文字溢出：超长文本改为省略号截断，不再遮挡分隔符</li>
+                        <li>替换 CS:GO 失效指令：god → buddha 1、voice_enable → sv_voiceenable、mp_allowspectators → mp_spectators_max</li>
+                        <li>新增 healme 100（消除 buddha 红叉）与 4 张新地图</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="modal-btns">
+                <button class="modal-btn confirm" id="changelogClose">关闭</button>
             </div>
         </div>
     </div>
@@ -3594,6 +3739,22 @@
                 "巨大": "Huge",
                 "📂 指令分类": "📂 Categories",
                 "🆕 2026-11-29 更新": "🆕 Updated 2026-11-29",
+                "📜 更新日志": "📜 Changelog",
+                "指令表变更时间线 · 持续更新": "Command list changelog · continuously updated",
+                "新增「更新日志」按钮与时间线弹窗，方便查看每次改动":
+                    "Added the Changelog button and timeline popup to review every change",
+                "头部新增绿色更新日期徽章，一眼识别最新版本":
+                    "Added a green update-date badge in the header to spot the latest version at a glance",
+                "新增「道具练习组合」分类：一键配置，空格键开关穿墙飞行":
+                    "Added the Utility Practice combo category: one-click setup, Space toggles noclip",
+                "移除底部过时的 V 社维基文档链接":
+                    "Removed the outdated Valve Developer Wiki link at the bottom",
+                "修复长指令文字溢出：超长文本改为省略号截断，不再遮挡分隔符":
+                    "Fixed long-command overflow: over-long text is now truncated with an ellipsis",
+                "替换 CS:GO 失效指令：god → buddha 1、voice_enable → sv_voiceenable、mp_allowspectators → mp_spectators_max":
+                    "Replaced obsolete CS:GO commands: god → buddha 1, voice_enable → sv_voiceenable, mp_allowspectators → mp_spectators_max",
+                "新增 healme 100（消除 buddha 红叉）与 4 张新地图":
+                    "Added healme 100 (clears the buddha red cross) and 4 new maps",
                 "⚡ 常用指令": "⚡ Common commands",
                 "🔧 练习与作弊（需 sv_cheats 1）": "🔧 Practice & cheats (needs sv_cheats 1)",
                 "🧨 道具练习组合（一键配置）": "🧨 Utility practice (one-click setup)",
@@ -4308,11 +4469,30 @@
                 if (e.target === devModal) closeDevModal();
             });
 
-            // ESC 关闭模态框
+            /* ====== 更新日志模态框逻辑 ====== */
+            const changelogModal = document.getElementById('changelogModal');
+            const changelogBtn = document.getElementById('changelogBtn');
+            const changelogClose = document.getElementById('changelogClose');
+
+            function openChangelog() {
+                changelogModal.classList.add('show');
+            }
+
+            function closeChangelog() {
+                changelogModal.classList.remove('show');
+            }
+
+            changelogBtn.addEventListener('click', openChangelog);
+            changelogClose.addEventListener('click', closeChangelog);
+            changelogModal.addEventListener('click', e => {
+                if (e.target === changelogModal) closeChangelog();
+            });
+
+            // ESC 关闭模态框（开发者 / 更新日志）
             document.addEventListener('keydown', e => {
-                if (e.key === 'Escape' && devModal.classList.contains('show')) {
-                    closeDevModal();
-                }
+                if (e.key !== 'Escape') return;
+                if (devModal.classList.contains('show')) closeDevModal();
+                if (changelogModal.classList.contains('show')) closeChangelog();
             });
 
             // 保存整蛊名字
