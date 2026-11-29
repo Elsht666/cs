@@ -573,6 +573,34 @@
             animation: promptBlink 1.6s steps(2, start) infinite;
         }
 
+        /* 版本更新徽章：提示用户当前为最新版 */
+        .update-badge {
+            display: inline-flex;
+            align-items: center;
+            flex: none;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: var(--ui);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+            color: #0d7a4e;
+            background: linear-gradient(180deg, #f2fbf6 0%, #e2f4ea 100%);
+            box-shadow: var(--inset-sm);
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .update-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #1aa866;
+            box-shadow: 0 0 0 3px rgba(26, 168, 102, .16);
+        }
+
         @keyframes promptBlink {
             0%, 60% {
                 opacity: 1;
@@ -1909,6 +1937,13 @@
                 order: 0;
             }
 
+            .update-badge {
+                order: 0;
+                margin-left: auto;
+                font-size: .6rem;
+                padding: 3px 8px;
+            }
+
             .lang-switch {
                 order: 2;
                 margin-left: 0;
@@ -2051,6 +2086,11 @@
             <span class="console-title">
                 <span class="prompt">&gt;_</span>
                 &nbsp;CS2&nbsp;控制台指令速查&nbsp;·&nbsp;官匹/人机房
+            </span>
+
+            <!-- 版本更新日期：每次更新页面时改这里，并同步 DICT 里的英文文案 -->
+            <span class="update-badge" title="指令表最后更新日期">
+                🆕 2026-11-29 更新
             </span>
 
             <!-- 语言切换（中 / EN）：默认跟随浏览器语言，手选后记住 -->
@@ -3553,6 +3593,7 @@
                 "放大": "Bigger",
                 "巨大": "Huge",
                 "📂 指令分类": "📂 Categories",
+                "🆕 2026-11-29 更新": "🆕 Updated 2026-11-29",
                 "⚡ 常用指令": "⚡ Common commands",
                 "🔧 练习与作弊（需 sv_cheats 1）": "🔧 Practice & cheats (needs sv_cheats 1)",
                 "🧨 道具练习组合（一键配置）": "🧨 Utility practice (one-click setup)",
@@ -3631,7 +3672,8 @@
                 "输入新名字，留空则清除": "New name (leave empty to clear)",
                 "输入新文字": "New text",
                 "前往B站空间私信反馈": "Message me on Bilibili",
-                "赞赏码": "Donate QR code"
+                "赞赏码": "Donate QR code",
+                "指令表最后更新日期": "Last updated"
             };
 
             var TITLE = { zh: 'CS2 控制台指令速查', en: 'CS2 Console Command Reference' };
