@@ -59,6 +59,8 @@ Sources: `source2.wiki/Convars` (build 11228971), `csbepro.com` (build 1.41.7.6)
 
 The combo binds flight to **F10**: paste once, fly to your lineup spot, press F10 to land, press F10 again to fly — no need to return here for `noclip`. No other keys are touched.
 
+**Competitive defaults combo:** a one-click command resets the full set of parameters to competitive values (freeze time 15, buy time 20, buy-anywhere off, starting money 800, max money 16000, round time 1.92 min, 24 rounds with halftime, C4 timer 40, friendly fire on, no respawn/no endless-round overrides, infinite ammo / forced regen / buddha off, `sv_cheats 0`) and restarts the round. `sv_cheats 0` is placed last, otherwise cheat-protected commands after it would be ignored. The F10 bind is left intact — press F10 to land before pasting if you are still flying. `bot_kick` has no cvar to undo; bots will not return, which is fine for a normal match.
+
 ## 🌐 Language switching
 
 | Method | Behaviour |
