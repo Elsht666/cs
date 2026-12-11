@@ -57,7 +57,9 @@
 
 ## ⌨️ 道具组合按键说明
 
-组合指令把飞行绑定到 **F10**：粘贴一次后飞到投掷点位，按 F10 落地，再按 F10 继续飞，不用回来复制 `noclip`。组合里同时用 `bind space "+jump"` 把空格恢复为默认跳跃，并用 `unbind F1` 解除旧的 F1 绑定。若想彻底清掉飞行绑定，在控制台执行 `unbind F10; bind space "+jump"`。
+组合指令把飞行绑定到 **F10**：粘贴一次后飞到投掷点位，按 F10 落地，再按 F10 继续飞，不用回来复制 `noclip`。组合里同时用 `bind space "+jump"` 把空格恢复为默认跳跃，并用 `unbind F1` 解除旧的 F1 绑定。若只想**取消某一个键的绑定**，用 `unbind F10`（只解 F10，其他键不变）；若取消全部练习键绑定，执行 `unbind F10; unbind F1; bind space "+jump"`。
+
+若要清空**全部**按键绑定，用 `unbindall`——但注意它会同时清掉 WASD、跳跃、开火甚至 `~` 控制台键。推荐的安全写法是同一行接上 `binddefaults`：`unbindall; binddefaults`，清空后立刻恢复默认布局，控制台键也会回来。单独执行 `binddefaults` 则只恢复默认按键，灵敏度等其他设置保持不变。`exec config_default.cfg` 在 CS2 中无效，游戏并不自带这个文件。
 
 ## 🌐 中英切换机制
 

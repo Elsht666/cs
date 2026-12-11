@@ -57,7 +57,9 @@ Sources: `source2.wiki/Convars` (build 11228971), `csbepro.com` (build 1.41.7.6)
 
 ## ⌨️ Utility combo key
 
-The combo binds flight to **F10**: paste once, fly to your lineup spot, press F10 to land, press F10 again to fly — no need to return here for `noclip`. The combo also restores Space to its default jump (`bind space "+jump"`) and clears the old F1 binding (`unbind F1`). To clear all bindings and start fresh, paste `unbind F10; bind space "+jump"` in the console.
+The combo binds flight to **F10**: paste once, fly to your lineup spot, press F10 to land, press F10 again to fly — no need to return here for `noclip`. The combo also restores Space to its default jump (`bind space "+jump"`) and clears the old F1 binding (`unbind F1`). To **unbind a single key**, use `unbind F10` (removes the noclip bind from F10 only). To remove all practice binds, paste `unbind F10; unbind F1; bind space "+jump"` in the console.
+
+To clear **all** key bindings, use `unbindall` — but note this also kills WASD, jump, fire and the `~` console key. The safe one-liner is `unbindall; binddefaults`, which clears custom binds and immediately restores the stock layout (the console key comes back before you need it). `binddefaults` alone just restores default binds and keeps other settings such as sensitivity. `exec config_default.cfg` does not work in CS2 — the game does not ship that file.
 
 ## 🌐 Language switching
 
