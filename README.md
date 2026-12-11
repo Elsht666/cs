@@ -14,7 +14,7 @@ A pure static **Counter-Strike 2 console command cheat sheet**. 100+ frequently 
 
 - 📋 **One-click copy** — every command has a copy button with visual feedback
 - 🗂 **12 categories** — from practice/cheats and the one-click utility combo to the pet chicken
-- 🧨 **Utility practice combo** — one paste sets up noclip, infinite ammo, money and `buddha`; a **Space** bind toggles flight, so you never have to come back here for `noclip`
+- 🧨 **Utility practice combo** — one paste sets up noclip, infinite ammo, money and `buddha`; an **F10** bind toggles flight, so you never have to come back here for `noclip`
 - 🔗 **SteamID → `connect`** — paste any text containing `[A:1:xxxx:xxxxx](xxxxxxxxxx)` (e.g. `status` output) and get a ready-to-use `connect` command
 - 🌐 **Bilingual UI** — switch between 中文 / EN in the top-right corner; defaults to your browser language and remembers your choice
 - 🎨 **Neumorphic UI** — Gemini-style light neumorphism, particle background and liquid-crystal pill buttons
@@ -27,7 +27,7 @@ A pure static **Counter-Strike 2 console command cheat sheet**. 100+ frequently 
 | --- | --- |
 | ⚡ Common | `status`, `bot_kick`, `mp_restartgame`, `sv_cheats`, `clear`, silencer mode |
 | 🔧 Practice & cheats | `sv_cheats 1`, `buddha 1;healme 100`, `noclip`, infinite ammo, grenade trajectory, bullet impacts |
-| 🧨 Utility practice combo | One-click noclip setup + `bind space noclip` (Space toggles flight) |
+| 🧨 Utility practice combo | One-click noclip setup + `bind F10 noclip` (F10 toggles flight; Space restored to jump, F1 unbound) |
 | 🔪 Knife models | Switch between knife skins |
 | 🗺️ Map switching | Practice / competitive maps, including `de_cbble`, `de_poseidon`, `de_debris`, `de_eldorado` |
 | 🤖 Bot management | Add, kick, difficulty, freeze bots |
@@ -57,7 +57,7 @@ Sources: `source2.wiki/Convars` (build 11228971), `csbepro.com` (build 1.41.7.6)
 
 ## ⌨️ Utility combo key
 
-The combo binds flight to **Space**: paste once, fly to your lineup spot, press Space to land, press Space again to fly — no need to return here for `noclip`. Space is normally the jump key, so this overrides jumping in practice; restore it with `bind space "+jump"` or switch to another key such as `bind mouse4 noclip`.
+The combo binds flight to **F10**: paste once, fly to your lineup spot, press F10 to land, press F10 again to fly — no need to return here for `noclip`. The combo also restores Space to its default jump (`bind space "+jump"`) and clears the old F1 binding (`unbind F1`). To clear all bindings and start fresh, paste `unbind F10; bind space "+jump"` in the console.
 
 ## 🌐 Language switching
 

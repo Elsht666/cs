@@ -2190,7 +2190,7 @@
 
             <!-- 版本更新日期：每次更新页面时改这里，并同步 DICT 里的英文文案 -->
             <span class="update-badge" title="指令表最后更新日期">
-                🆕 2026-11-29 更新
+                🆕 2026-12-11 更新
             </span>
 
             <!-- 语言切换（中 / EN）：默认跟随浏览器语言，手选后记住 -->
@@ -2423,27 +2423,27 @@
                     <div class="section-label">🧨 道具练习组合（一键配置）</div>
 
                     <div class="cmd-row code-grid">
-                        <code class="cmd-code">sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind "F1" noclip
+                        <code class="cmd-code">sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind space "+jump";unbind F1;bind F10 noclip
 </code>
                         <span class="code-divider" aria-hidden="true"></span>
                         <div class="cheat-info">
-                            <span class="cheat-name comment">粘贴即进入练习：飞到点位后按空格落地，再按空格继续飞</span>
+                            <span class="cheat-name comment">粘贴即进入练习：飞到点位后按 F10 落地，再按 F10 继续飞（空格已恢复跳跃，F1 已解除绑定）</span>
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
                         <button class="copy-btn"
-                            data-cmd="sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind F1 noclip
+                            data-cmd="sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind space &quot;+jump&quot;;unbind F1;bind F10 noclip
 ">复制</button>
                     </div>
 
                     <div class="cmd-row code-grid">
-                        <code class="cmd-code">bind F1 noclip
+                        <code class="cmd-code">bind F10 noclip
 </code>
                         <span class="code-divider" aria-hidden="true"></span>
                         <div class="cheat-info">
-                            <span class="cheat-name comment">空格开关飞天（已含在上方组合里，无需重复粘贴）</span>
+                            <span class="cheat-name comment">F10 开关飞天（已含在上方组合里，无需重复粘贴）</span>
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="bind F1 noclip
+                        <button class="copy-btn" data-cmd="bind F10 noclip
 ">复制</button>
                     </div>
                 </div>
@@ -3541,6 +3541,13 @@
             <div class="changelog-timeline">
                 <div class="timeline-item">
                     <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="timeline-date">2026-12-11 · v1.6</div>
+                    <ul class="timeline-list">
+                        <li>道具练习组合按键改为 F10，并恢复空格跳跃、解除 F1 绑定</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
                     <div class="timeline-date">2026-11-29 · v1.5</div>
                     <ul class="timeline-list">
                         <li>新增「更新日志」按钮与时间线弹窗，方便查看每次改动</li>
@@ -3742,7 +3749,7 @@
                 "放大": "Bigger",
                 "巨大": "Huge",
                 "📂 指令分类": "📂 Categories",
-                "🆕 2026-11-29 更新": "🆕 Updated 2026-11-29",
+                "🆕 2026-12-11 更新": "🆕 Updated 2026-12-11",
                 "📜 更新日志": "📜 Changelog",
                 "指令表变更时间线 · 持续更新": "Command list changelog · continuously updated",
                 "新增「更新日志」按钮与时间线弹窗，方便查看每次改动":
@@ -3751,6 +3758,12 @@
                     "Added a green update-date badge in the header to spot the latest version at a glance",
                 "新增「道具练习组合」分类：一键配置，空格键开关穿墙飞行":
                     "Added the Utility Practice combo category: one-click setup, Space toggles noclip",
+                "道具练习组合按键改为 F10，并恢复空格跳跃、解除 F1 绑定":
+                    "Utility practice combo now uses F10; Space is restored to jump and F1 is unbound",
+                "粘贴即进入练习：飞到点位后按 F10 落地，再按 F10 继续飞（空格已恢复跳跃，F1 已解除绑定）":
+                    "Paste to start: fly to your spot, press F10 to land, press F10 again to fly (Space restored to jump, F1 unbound)",
+                "F10 开关飞天（已含在上方组合里，无需重复粘贴）":
+                    "F10 toggles noclip (already in the combo above, no need to paste again)",
                 "移除底部过时的 V 社维基文档链接":
                     "Removed the outdated Valve Developer Wiki link at the bottom",
                 "修复长指令文字溢出：超长文本改为省略号截断，不再遮挡分隔符":
@@ -3762,10 +3775,6 @@
                 "⚡ 常用指令": "⚡ Common commands",
                 "🔧 练习与作弊（需 sv_cheats 1）": "🔧 Practice & cheats (needs sv_cheats 1)",
                 "🧨 道具练习组合（一键配置）": "🧨 Utility practice (one-click setup)",
-                "粘贴即进入练习：飞到点位后按空格落地，再按空格继续飞":
-                    "Paste to start: fly to your spot, press Space to land, press Space again to fly",
-                "空格开关飞天（已含在上方组合里，无需重复粘贴）":
-                    "Space toggles noclip (already in the combo above, no need to paste again)",
                 "🔪 改刀指令（需 sv_cheats 1）": "🔪 Knife models (needs sv_cheats 1)",
                 "🗺️ 地图切换": "🗺️ Map switching",
                 "🤖 机器人管理": "🤖 Bot management",
