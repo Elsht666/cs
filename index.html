@@ -2423,15 +2423,15 @@
                     <div class="section-label">🧨 道具练习组合（一键配置）</div>
 
                     <div class="cmd-row code-grid">
-                        <code class="cmd-code">sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind space "+jump";unbind F1;bind F10 noclip
+                        <code class="cmd-code">sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind F10 noclip
 </code>
                         <span class="code-divider" aria-hidden="true"></span>
                         <div class="cheat-info">
-                            <span class="cheat-name comment">粘贴即进入练习：飞到点位后按 F10 落地，再按 F10 继续飞（空格已恢复跳跃，F1 已解除绑定）</span>
+                            <span class="cheat-name comment">粘贴即进入练习：飞到点位后按 F10 落地，再按 F10 继续飞</span>
                         </div>
                         <span class="code-divider" aria-hidden="true"></span>
                         <button class="copy-btn"
-                            data-cmd="sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind space &quot;+jump&quot;;unbind F1;bind F10 noclip
+                            data-cmd="sv_cheats 1;mp_freezetime 0;bot_kick;noclip 1;sv_infinite_ammo 1;mp_buy_anywhere 1;mp_buytime 9999;mp_maxmoney 65535;mp_startmoney 65535;mp_roundtime_defuse 60;sv_regeneration_force_on 1;buddha 1;healme 100;bind F10 noclip
 ">复制</button>
                     </div>
 
@@ -2447,65 +2447,6 @@
 ">复制</button>
                     </div>
 
-                    <div class="cmd-row code-grid">
-                        <code class="cmd-code">unbind F10
-</code>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <div class="cheat-info">
-                            <span class="cheat-name comment">取消 F10 上的飞行绑定（只解这一个键，其他按键不受影响）</span>
-                        </div>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="unbind F10
-">复制</button>
-                    </div>
-
-                    <div class="cmd-row code-grid">
-                        <code class="cmd-code">unbindall; binddefaults
-</code>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <div class="cheat-info">
-                            <span class="cheat-name comment">清空全部按键绑定并立即恢复默认（安全写法，控制台键会回来）</span>
-                        </div>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="unbindall; binddefaults
-">复制</button>
-                    </div>
-
-                    <div class="cmd-row code-grid">
-                        <code class="cmd-code">unbindall
-</code>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <div class="cheat-info">
-                            <span class="cheat-name comment">只清空全部绑定：WASD、跳跃、开火甚至控制台键都会失效，慎用</span>
-                        </div>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="unbindall
-">复制</button>
-                    </div>
-
-                    <div class="cmd-row code-grid">
-                        <code class="cmd-code">binddefaults
-</code>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <div class="cheat-info">
-                            <span class="cheat-name comment">仅把全部按键恢复为默认绑定（保留灵敏度等其他设置）</span>
-                        </div>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="binddefaults
-">复制</button>
-                    </div>
-
-                    <div class="cmd-row code-grid">
-                        <code class="cmd-code">unbind F10; unbind F1; bind space "+jump"
-</code>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <div class="cheat-info">
-                            <span class="cheat-name comment">只解除练习键绑定，空格恢复跳跃（不影响其他按键）</span>
-                        </div>
-                        <span class="code-divider" aria-hidden="true"></span>
-                        <button class="copy-btn" data-cmd="unbind F10; unbind F1; bind space &quot;+jump&quot;
-">复制</button>
-                    </div>
                 </div>
 
                 <!-- 改刀指令 -->
@@ -3603,8 +3544,7 @@
                     <span class="timeline-dot" aria-hidden="true"></span>
                     <div class="timeline-date">2026-12-11 · v1.6</div>
                     <ul class="timeline-list">
-                        <li>道具练习组合按键改为 F10，并恢复空格跳跃、解除 F1 绑定</li>
-                        <li>新增按键管理指令：一键清空全部绑定 / 恢复默认绑定</li>
+                        <li>道具练习组合按键改为 F10</li>
                     </ul>
                 </div>
                 <div class="timeline-item">
@@ -3819,24 +3759,12 @@
                     "Added a green update-date badge in the header to spot the latest version at a glance",
                 "新增「道具练习组合」分类：一键配置，空格键开关穿墙飞行":
                     "Added the Utility Practice combo category: one-click setup, Space toggles noclip",
-                "道具练习组合按键改为 F10，并恢复空格跳跃、解除 F1 绑定":
-                    "Utility practice combo now uses F10; Space is restored to jump and F1 is unbound",
-                "新增按键管理指令：一键清空全部绑定 / 恢复默认绑定":
-                    "Added key-management commands: clear all binds / restore default binds",
-                "粘贴即进入练习：飞到点位后按 F10 落地，再按 F10 继续飞（空格已恢复跳跃，F1 已解除绑定）":
-                    "Paste to start: fly to your spot, press F10 to land, press F10 again to fly (Space restored to jump, F1 unbound)",
+                "道具练习组合按键改为 F10":
+                    "Utility practice combo now uses F10",
+                "粘贴即进入练习：飞到点位后按 F10 落地，再按 F10 继续飞":
+                    "Paste to start: fly to your spot, press F10 to land, press F10 again to fly",
                 "F10 开关飞天（已含在上方组合里，无需重复粘贴）":
                     "F10 toggles noclip (already in the combo above, no need to paste again)",
-                "取消 F10 上的飞行绑定（只解这一个键，其他按键不受影响）":
-                    "Remove the noclip bind from F10 only (all other keys stay as they are)",
-                "清空全部按键绑定并立即恢复默认（安全写法，控制台键会回来）":
-                    "Clear every key bind then restore defaults immediately (safe: console key comes back)",
-                "只清空全部绑定：WASD、跳跃、开火甚至控制台键都会失效，慎用":
-                    "Clear every bind only: WASD, jump, fire and even the console key stop working — use with care",
-                "仅把全部按键恢复为默认绑定（保留灵敏度等其他设置）":
-                    "Restore all keys to default binds only (sensitivity and other settings are kept)",
-                "只解除练习键绑定，空格恢复跳跃（不影响其他按键）":
-                    "Remove only the practice binds and restore Space to jump (other keys unaffected)",
                 "移除底部过时的 V 社维基文档链接":
                     "Removed the outdated Valve Developer Wiki link at the bottom",
                 "修复长指令文字溢出：超长文本改为省略号截断，不再遮挡分隔符":
